@@ -1,3 +1,8 @@
+/* Start Variables */
+:root {
+  --main-color:#E5BF6D;
+}
+/* End Variables */
 /* Start Global Rules */
 * {
   -webkit-box-sizing: border-box;
@@ -11,6 +16,7 @@ html {
 }
 body{
   font-family: "Open Sans", sans-serif;
+  background-color: black;
 }
 ul {
   list-style: none;
@@ -19,7 +25,7 @@ ul {
   padding-left: 15px; 
   padding-right: 15px; 
   margin-right: auto; 
-  margin-right: auto; 
+  margin-left: auto; 
 }
 /* Small */
 @media (min-width: 768px) {
@@ -40,3 +46,68 @@ ul {
   }
 }
 /* End Global Rules */
+
+/* Start Header */
+header {
+  
+}
+
+header .container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+header .container::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background-color: #6B7280 ; 
+  bottom: 0px;
+  width: calc(100% - 30px);  
+  left: 15px;
+}
+header .logo img {
+  height: 40px;
+}
+header nav{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+header nav ul{
+  display: flex;
+}
+header nav ul a{
+  padding: 40px 10px;
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+  position: relative;
+  z-index: 2;
+
+}
+header nav ul a.active,
+header nav ul a:hover{
+  color: var(--main-color);
+  border-bottom: 1px solid var(--main-color);
+}
+header nav .form {
+  width: 40px;
+  height: 30px;
+  position: relative;
+  margin-left: 30px;
+  border-left: 1px solid white;
+}
+header nav .form i {
+  color: white;
+  position: absolute;
+  font-size: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+}
+/* End Header */
