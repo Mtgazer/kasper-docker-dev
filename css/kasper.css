@@ -22,7 +22,7 @@
   --border-color: #E5E7EB;
 
   /* Transparent Colors */
-  --overlay-color: rgba(31, 35, 40, 0.6);
+  --overlay-color: rgba(31, 35, 40, 0.4);
   
   /* Section Padding */
   --section-padding: 100px;
@@ -343,5 +343,90 @@ header nav .form i {
   line-height: 2;
   color: var(--text-muted);
 }
-
 /* End Services */
+/* Start Design */
+.design {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  height: 600px;
+  position: relative;
+  background-image: url("../images/design.png");
+  background-size: cover;
+  display: flex;
+  overflow: hidden;
+}
+.design::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb( 0 0 0 / 60%);
+}
+.design .image, 
+.design .text {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+.design .image {
+  text-align: center;
+}
+
+.design .image img {
+  position: relative;
+  width: 95%;
+  height: auto;
+  bottom: -10px;
+}
+.design .text {
+  color: var(--white);
+  padding: 50px;
+  background-color: var(--overlay-color);
+}
+
+.design .text h2 {
+  font-weight: normal;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.design .text ul li {
+  padding: 15px 0;
+}
+
+.design .text ul li::before{
+  font-family: "Font Awesome 5 Free";
+  content: '\f108';
+  font-weight: 900;
+  margin-right: 20px;
+  position: relative;
+  top: 1px;
+}
+@media (max-width: 767px) {
+  .design {
+    flex-direction: column;
+    height: auto;
+    min-height: 900px;
+  }
+
+  .design .text {
+    order: 1;
+    flex: none;
+    padding: 35px 25px;
+  }
+
+  .design .image {
+    order: 2;
+    display: block;
+    flex: none;
+    text-align: center;
+  }
+
+  .design .image img {
+    width: 90%;
+    height: auto;
+    bottom: -10px;
+  }
+}
+/* End Design */
